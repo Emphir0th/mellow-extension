@@ -1,0 +1,90 @@
+{
+  "manifest_version": 3,
+  "name": "Mellow — Soft Light & Paper Tone for the Web",
+  "short_name": "Mellow",
+  "version": "1.5.6",
+  "description": "True-color warm paper ink for daytime reading, highlight-guarded dark mode for night browsing, custom recipes & shortcuts. 100% free.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Mellow — Soft Light & Eye Comfort",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle-mellow": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "Alt+Shift+M"
+      },
+      "description": "Toggle Mellow soft light on or off"
+    },
+    "cycle-scene": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Cycle light scenes (Paper → Dusk → Midnight → Focus → Original)"
+    },
+    "toggle-midnight": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Toggle Midnight dark mode"
+    },
+    "toggle-spotlight": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "Toggle Reading Spotlight band"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/mellow_core.js",
+        "content/overlays.js",
+        "content/dynamic_dark_engine.js",
+        "content/content_script.js"
+      ],
+      "css": [
+        "content/mellow_engine.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mellow Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="34" height="34" fill="none">
+            <rect width="28" height="28" rx="8" fill="#2A2420"/>
+            <path d="M6 18.5C6 14.08 9.58 10.5 14 10.5C18.42 10.5 22 14.08 22 18.5" fill="url(#optSun)"/>
+            <line x1="5.5" y1="19.5" x2="22.5" y2="19.5" stroke="#F3EBE2" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="optSun" x1="14" y1="10.5" x2="14" y2="19" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F2CFAF"/>
+                <stop offset="1" stop-color="#D97757"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="hero-title" data-i18n="optionsTitle">Mellow Settings</h1>
+          <p class="hero-sub" data-i18n="optionsSubtitle">Soft Light &amp; Paper Tone for the Web</p>
+        </div>
+      </div>
+      <span class="toast" id="opt-toast" hidden>Saved</span>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title" data-i18n="optionsGeneralCard">Appearance &amp; Behavior</h2>
+
+      <div class="row">
+        <div>
+          <div class="row-title" data-i18n="langLabel">Language</div>
+        </div>
+        <select id="opt-lang" class="select">
+          <option value="auto" data-i18n="langAuto">Auto</option>
+          <option value="en" data-i18n="langEn">English</option>
+          <option value="zh-CN" data-i18n="langZh">简体中文</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="row-title" data-i18n="smoothLabel">Smooth Light Fade</div>
+        </div>
+        <input type="checkbox" id="opt-smooth" class="toggle">
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="row-title" data-i18n="antiFlashLabel">Anti-Flash Shield</div>
+        </div>
+        <input type="checkbox" id="opt-antiflash" class="toggle">
+      </div>
+
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" data-i18n="optionsBackupCard">Backup &amp; Restore</h2>
+      <div class="btn-row">
+        <button type="button" id="opt-export" class="btn-primary" data-i18n="optionsExportBtn">Export JSON</button>
+        <button type="button" id="opt-import" class="btn-ghost" data-i18n="optionsImportBtn">Import JSON</button>
+        <button type="button" id="opt-reset" class="btn-danger" data-i18n="optionsResetAllBtn">Reset Everything</button>
+        <input type="file" id="opt-file-input" accept="application/json,.json" hidden>
+      </div>
+      <p class="privacy-note" data-i18n="optionsPrivacyNote">Settings stay on this device. Mellow does not track browsing history. It may request external stylesheets used by the page to adjust colors.</p>
+    </section>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

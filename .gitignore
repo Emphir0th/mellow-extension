@@ -1,0 +1,8 @@
+/dist/
+__pycache__/
+.pytest_cache/
+.venv/
+tests/screenshots/
+.env
+*.pem
+*.crx

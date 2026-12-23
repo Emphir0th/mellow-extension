@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mellow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="mellow-shell" id="mellow-shell">
+    <!-- Top Header -->
+    <header class="mellow-header">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect width="28" height="28" rx="8" fill="#2A2420"/>
+            <path d="M6 18.5C6 14.08 9.58 10.5 14 10.5C18.42 10.5 22 14.08 22 18.5" fill="url(#mellowSun)"/>
+            <line x1="5.5" y1="19.5" x2="22.5" y2="19.5" stroke="#F3EBE2" stroke-opacity="0.72" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="mellowSun" x1="14" y1="10.5" x2="14" y2="19" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F2CFAF"/>
+                <stop offset="1" stop-color="#D97757"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">Mellow</span>
+          <span class="brand-status" id="header-status">Soft light on</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="site-quick-pause-btn" class="icon-chip" title="Pause Mellow on this site" hidden>
+          <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.5"/>
+            <path d="M6.8 6.5v5M11.2 6.5v5"/>
+          </svg>
+        </button>
+        <button type="button" id="lang-quick-btn" class="lang-chip" title="Switch Language">EN</button>
+        <label class="mellow-switch" for="master-switch" title="Toggle Mellow">
+          <input type="checkbox" id="master-switch" aria-label="Toggle Mellow" checked>
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Context Banner (shows when site is paused/custom or tab needs refresh) -->
+    <div class="context-bar" id="context-bar" hidden>
+      <span class="context-dot" id="context-dot"></span>
+      <span class="context-text" id="context-text"></span>
+      <button type="button" class="context-action" id="context-action-btn"></button>
+    </div>
+
+    <!-- Main Scrollable View Container -->
+    <main class="view-container" id="view-container">
+      <!-- VIEW 1: LIGHT (Primary Scene-First Screen) -->
+      <section class="view-panel is-active" id="view-light" data-view-panel="light">
+        <!-- Live Ambient Light Preview Card -->
+        <div class="ambient-card" id="ambient-card">
+          <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+          <div class="ambient-content">
+            <div class="ambient-meta-row">
+              <span class="ambient-title" id="ambient-title">Warm Paper Tone</span>
+              <button type="button" class="ambient-reset-chip" id="ambient-reset-btn" data-i18n="sceneOriginalName">Original</button>
+            </div>
+            <div class="ambient-bottom-row">
+              <div class="ambient-readout" id="ambient-readout">96% · 5100K</div>
+              <!-- Inline Dark Palette Pills (shown when Dark Mode is active) -->
+              <div class="ambient-palette-bar" id="ambient-palette-bar" hidden role="group" aria-label="Dark Tone">
+                <button type="button" class="palette-chip" data-dark-theme="charcoal" id="quick-theme-charcoal">
+                  <span class="p-dot p-dot-charcoal"></span><span data-i18n="darkThemeCharcoal">Charcoal</span>
+                </button>
+                <button type="button" class="palette-chip" data-dark-theme="graphite" id="quick-theme-graphite">
+                  <span class="p-dot p-dot-graphite"></span><span data-i18n="darkThemeGraphite">Graphite</span>
+                </button>
+                <button type="button" class="palette-chip" data-dark-theme="oled" id="quick-theme-oled">
+                  <span class="p-dot p-dot-oled"></span><span data-i18n="darkThemeOled">OLED</span>
+                </button>
+                <button type="button" class="palette-chip" data-dark-theme="slate" id="quick-theme-slate">
+                  <span class="p-dot p-dot-slate"></span><span data-i18n="darkThemeSlate">Slate</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Scene Cards -->
+        <div class="section-head">
+          <span class="section-label" data-i18n="scenesLabel">LIGHT SCENES</span>
+          <span class="section-hint" data-i18n="sceneHint">Tap active scene to return to Original</span>
+        </div>
+
+        <div class="scenes-grid" role="group" aria-label="Light Scenes">
+          <button type="button" class="scene-card" data-scene="paper" id="scene-paper">
+            <div class="scene-card-top">
+              <span class="scene-swatch swatch-paper" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 3.5h8l3 3v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1z"/>
+                  <path d="M12.5 3.5v3h3"/>
+                  <path d="M7 10h6M7 13h4"/>
+                </svg>
+              </span>
+              <span class="scene-active-dot" aria-hidden="true"></span>
+            </div>
+            <div class="scene-name" data-i18n="scenePaperName">Paper</div>
+            <div class="scene-desc" data-i18n="scenePaperDesc">Kindle-like warm white</div>
+          </button>
+
+          <button type="button" class="scene-card" data-scene="dusk" id="scene-dusk">
+            <div class="scene-card-top">
+              <span class="scene-swatch swatch-dusk" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 14h14"/>
+                  <path d="M5.5 14a4.5 4.5 0 0 1 9 0"/>
+                  <path d="M10 4.5v2M5 7.5l1.3 1.3M15 7.5l-1.3 1.3"/>
+                </svg>
+              </span>
+              <span class="scene-active-dot" aria-hidden="true"></span>
+            </div>
+            <div class="scene-name" data-i18n="sceneDuskName">Dusk</div>
+            <div class="scene-desc" data-i18n="sceneDuskDesc">Soft evening amber</div>
+          </button>
+
+          <button type="button" class="scene-card" data-scene="midnight" id="scene-midnight">
+            <div class="scene-card-top">
+              <span class="scene-swatch swatch-midnight" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15.5 12.2A5.8 5.8 0 0 1 7.8 4.5a6.2 6.2 0 1 0 7.7 7.7z"/>
+                </svg>
+              </span>
+              <span class="scene-active-dot" aria-hidden="true"></span>
+            </div>
+            <div class="scene-name" data-i18n="sceneMidnightName">Midnight</div>
+            <div class="scene-desc" data-i18n="sceneMidnightDesc">Warm charcoal dark</div>
+          </button>
+
+          <button type="button" class="scene-card" data-scene="focus" id="scene-focus">
+            <div class="scene-card-top">
+              <span class="scene-swatch swatch-focus" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="6.2"/>
+                  <circle cx="10" cy="10" r="2.2"/>
+                </svg>
+              </span>
+              <span class="scene-active-dot" aria-hidden="true"></span>
+            </div>
+            <div class="scene-name" data-i18n="sceneFocusName">Focus</div>
+            <div class="scene-desc" data-i18n="sceneFocusDesc">Muted &amp; calm reading</div>
+          </button>
+        </div>
+
+        <!-- Tactile iOS-style Pill Light Bars -->
+        <div class="pill-sliders-stack">
+          <div class="pill-slider-box" id="brightness-pill-box">
+            <div class="pill-slider-fill pill-fill-brightness" id="brightness-fill"></div>
+            <div class="pill-slider-overlay">
+              <span class="pill-slider-left">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3.4"/>
+                  <path d="M10 3v1.6M10 15.4V17M3 10h1.6M15.4 10H17M5.1 5.1l1.1 1.1M13.8 13.8l1.1 1.1M14.9 5.1l-1.1 1.1M6.2 13.8l-1.1 1.1"/>
+                </svg>
+                <span data-i18n="brightnessLabel">Soft Brightness</span>
+              </span>
+              <span class="pill-slider-val" id="brightness-val">96%</span>
+            </div>
+            <input type="range" id="brightness-slider" class="pill-range-input" min="45" max="115" step="1" value="96" aria-label="Soft Brightness">
+          </div>
+
+          <div class="pill-slider-box" id="warmth-pill-box">
+            <div class="pill-slider-fill pill-fill-warmth" id="warmth-fill"></div>
+            <div class="pill-slider-overlay">
+              <span class="pill-slider-left">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3.2c2.8 3.2 4.6 5.7 4.6 8.2a4.6 4.6 0 1 1-9.2 0c0-2.5 1.8-5 4.6-8.2z"/>
+                </svg>
+                <span data-i18n="warmthLabel">Paper Warmth</span>
+              </span>
+              <span class="pill-slider-val" id="warmth-val">5100K</span>
+            </div>
+            <input type="range" id="warmth-slider" class="pill-range-input" min="0" max="100" step="1" value="32" aria-label="Paper Warmth">
+          </div>
+        </div>
+
+        <!-- Custom Recipes Shelf -->
+        <div class="recipes-section">
+          <div class="section-head">
+            <span class="section-label" data-i18n="recipesLabel">MY RECIPES</span>
+            <button type="button" class="recipe-save-trigger" id="recipe-open-form-btn" data-i18n="recipeSaveBtn">+ Save</button>
+          </div>
+
+          <form class="recipe-inline-form" id="recipe-inline-form" hidden>
+            <input type="text" id="recipe-name-input" class="paper-input recipe-input" maxlength="22" placeholder="Recipe name (e.g. Late X)" autocomplete="off">
+            <button type="submit" class="clay-btn recipe-btn" data-i18n="recipeConfirmBtn">Save</button>
+            <button type="button" class="ghost-btn recipe-btn" id="recipe-cancel-btn" data-i18n="recipeCancelBtn">Cancel</button>
+          </form>
+
+          <div class="recipes-rail" id="recipes-rail"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SITES -->
+      <section class="view-panel" id="view-sites" data-view-panel="sites" hidden>
+        <div class="paper-card">
+          <div class="card-row-between">
+            <span class="card-kicker" data-i18n="currentSiteKicker">CURRENT WEBSITE</span>
+            <span class="status-pill pill-global" id="site-current-badge">Global</span>
+          </div>
+          <div class="current-domain" id="site-current-host">Browser page</div>
+          <div class="segmented-3" role="group" aria-label="Current website mode">
+            <button type="button" class="seg-btn is-active" data-site-mode="global" id="site-mode-global" data-i18n="siteModeGlobal">Global</button>
+            <button type="button" class="seg-btn" data-site-mode="custom" id="site-mode-custom" data-i18n="siteModeCustom">This Site Only</button>
+            <button type="button" class="seg-btn" data-site-mode="pause" id="site-mode-pause" data-i18n="siteModePause">Pause Here</button>
+          </div>
+          <p class="helper-note" id="site-custom-note" hidden></p>
+
+          <div class="site-override-controls" id="site-override-controls" hidden>
+            <div class="sub-control-row divider-top">
+              <span class="sub-label" data-i18n="siteEngineLabel">Site Dark Engine</span>
+              <div class="segmented-2 compact-seg engine-seg" role="group" aria-label="Site Dark Engine">
+                <button type="button" class="seg-btn" data-site-engine="smart" id="site-engine-smart" data-i18n="darkEngineSmart">Smart</button>
+                <button type="button" class="seg-btn" data-site-engine="filter" id="site-engine-filter" data-i18n="darkEngineFilter">Filter</button>
+              </div>
+            </div>
+            <div class="toggle-row divider-top">
+              <div>
+                <div class="row-title-inline">
+                  <span class="row-title" data-i18n="siteForceNativeLabel">Override Native Dark</span>
+                  <span class="native-pill" id="site-native-pill" hidden data-i18n="siteNativeDetectedPill">Native dark detected</span>
+                </div>
+                <div class="row-sub" data-i18n="siteForceNativeSub">Apply Mellow dark palette even when site has its own dark theme</div>
+              </div>
+              <label class="mellow-switch switch-sm" for="site-force-native-toggle">
+                <input type="checkbox" id="site-force-native-toggle" aria-label="Override Native Dark">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <form class="site-add-form" id="site-add-form" novalidate>
+          <div class="site-add-row">
+            <input type="text" id="site-domain-input" class="paper-input" placeholder="Add domain (e.g. x.com)" autocomplete="off">
+            <select id="site-mode-select" class="paper-select" aria-label="Rule mode">
+              <option value="pause" data-i18n="siteBadgePause">Paused</option>
+              <option value="custom" data-i18n="siteBadgeCustom">Custom</option>
+            </select>
+            <button type="submit" id="site-add-btn" class="clay-btn" data-i18n="siteAddBtn">Add</button>
+          </div>
+          <div class="error-note" id="site-form-error" hidden></div>
+        </form>
+
+        <div class="section-head">
+          <span class="section-label" data-i18n="siteListTitle">SITE PREFERENCES</span>
+          <span class="section-count" id="site-rule-count">0</span>
+        </div>
+        <div class="site-list" id="site-rule-list"></div>
+      </section>
+
+      <!-- VIEW 3: RHYTHM -->
+      <section class="view-panel" id="view-rhythm" data-view-panel="rhythm" hidden>
+        <div class="paper-card">
+          <div class="toggle-row">
+            <div>
+              <div class="row-title" data-i18n="rhythmCardTitle">Circadian Rhythm</div>
+              <div class="row-sub" data-i18n="rhythmCardSub">Shift scenes automatically as daylight fades</div>
+            </div>
+            <label class="mellow-switch" for="rhythm-toggle">
+              <input type="checkbox" id="rhythm-toggle" aria-label="Circadian Rhythm">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="segmented-3" role="group" aria-label="Rhythm mode">
+            <button type="button" class="seg-btn is-active" data-rhythm-mode="sunset" id="rhythm-mode-sunset" data-i18n="rhythmModeSunset">Sunset</button>
+            <button type="button" class="seg-btn" data-rhythm-mode="custom" id="rhythm-mode-custom" data-i18n="rhythmModeCustom">Custom</button>
+            <button type="button" class="seg-btn" data-rhythm-mode="system" id="rhythm-mode-system" data-i18n="rhythmModeSystem">System</button>
+          </div>
+
+          <div class="solar-box" id="rhythm-solar-box">
+            <div class="solar-label" data-i18n="rhythmSolarLabel">Estimated local sunset window</div>
+            <div class="solar-window" id="rhythm-solar-window">18:00 – 06:00</div>
+            <div class="solar-note" data-i18n="rhythmSolarNote">Calculated offline from system date — zero location tracking</div>
+          </div>
+
+          <div class="solar-box" id="rhythm-system-box" hidden>
+            <div class="solar-label" data-i18n="rhythmSystemLabel">Following OS appearance</div>
+            <div class="solar-window system-window" id="rhythm-system-state">System is currently Light</div>
+            <div class="solar-note" data-i18n="rhythmSystemNote">Switches instantly when Windows or macOS changes light/dark mode</div>
+          </div>
+
+          <div class="time-row" id="rhythm-custom-times" hidden>
+            <div class="field-col">
+              <label for="rhythm-start" class="field-caption" data-i18n="rhythmStart">Evening starts</label>
+              <input type="time" id="rhythm-start" class="paper-input" value="19:30">
+            </div>
+            <div class="field-col">
+              <label for="rhythm-end" class="field-caption" data-i18n="rhythmEnd">Morning ends</label>
+              <input type="time" id="rhythm-end" class="paper-input" value="07:00">
+            </div>
+          </div>
+
+          <div class="scene-pick-row">
+            <div class="field-col">
+              <label for="rhythm-night-scene" class="field-caption" data-i18n="rhythmNightScene">Evening scene</label>
+              <select id="rhythm-night-scene" class="paper-select">
+                <option value="dusk" data-i18n="sceneDuskName">Dusk</option>
+                <option value="paper" data-i18n="scenePaperName">Paper</option>
+                <option value="midnight" data-i18n="sceneMidnightName">Midnight</option>
+                <option value="focus" data-i18n="sceneFocusName">Focus</option>
+              </select>
+            </div>
+            <div class="field-col">
+              <label for="rhythm-day-scene" class="field-caption" data-i18n="rhythmDayScene">Daytime scene</label>
+              <select id="rhythm-day-scene" class="paper-select">
+                <option value="original" data-i18n="sceneOriginalName">Original</option>
+                <option value="paper" data-i18n="scenePaperName">Paper</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rhythm-status-bar" id="rhythm-status-bar">Auto rhythm off</div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MORE (Fine Tune + Dark Style + Comfort Tools + Shortcuts + Preferences + Support) -->
+      <section class="view-panel" id="view-more" data-view-panel="more" hidden>
+        <div class="section-head">
+          <span class="section-label" data-i18n="fineTuneTitle">FINE TUNE &amp; DARK STYLE</span>
+        </div>
+        <div class="paper-card compact-card">
+          <div class="mini-slider-row">
+            <div class="mini-slider-head">
+              <label for="contrast-slider" data-i18n="contrastLabel">Contrast</label>
+              <span id="contrast-val" class="mono-val">0</span>
+            </div>
+            <input type="range" id="contrast-slider" class="slim-range" min="-25" max="25" step="1" value="0">
+          </div>
+          <div class="mini-slider-row">
+            <div class="mini-slider-head">
+              <label for="grayscale-slider" data-i18n="grayscaleLabel">Calm Desaturation</label>
+              <span id="grayscale-val" class="mono-val">0%</span>
+            </div>
+            <input type="range" id="grayscale-slider" class="slim-range" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="darkSurfaceLabel">Warm Dark Surfaces</div>
+              <div class="row-sub" data-i18n="darkSurfaceDesc">Remap bright backgrounds &amp; borders cleanly</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="dark-surface-toggle">
+              <input type="checkbox" id="dark-surface-toggle" aria-label="Warm Dark Surfaces">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-control-row">
+            <span class="sub-label" data-i18n="darkThemeLabel">Dark Tone</span>
+            <div class="segmented-4 compact-seg-4" role="group" aria-label="Dark Tone">
+              <button type="button" class="seg-btn" data-dark-theme-more="charcoal" data-i18n="darkThemeCharcoal">Charcoal</button>
+              <button type="button" class="seg-btn" data-dark-theme-more="graphite" data-i18n="darkThemeGraphite">Graphite</button>
+              <button type="button" class="seg-btn" data-dark-theme-more="oled" data-i18n="darkThemeOled">OLED</button>
+              <button type="button" class="seg-btn" data-dark-theme-more="slate" data-i18n="darkThemeSlate">Slate</button>
+            </div>
+          </div>
+          <div class="sub-control-row">
+            <div>
+              <div class="sub-label" data-i18n="darkEngineLabel">Dark Engine</div>
+              <div class="row-sub" data-i18n="darkEngineDesc">Switch to Filter if a complex app looks off</div>
+            </div>
+            <div class="segmented-2 compact-seg engine-seg" role="group" aria-label="Dark Engine">
+              <button type="button" class="seg-btn" data-dark-engine="smart" id="engine-smart-btn" data-i18n="darkEngineSmart">Smart</button>
+              <button type="button" class="seg-btn" data-dark-engine="filter" id="engine-filter-btn" data-i18n="darkEngineFilter">Filter</button>
+            </div>
+          </div>
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="paperInkLabel">True-Color Paper Ink</div>
+              <div class="row-sub" data-i18n="paperInkDesc">Warm white backgrounds &amp; ink while keeping photos vivid</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="paper-ink-toggle">
+              <input type="checkbox" id="paper-ink-toggle" aria-label="True-Color Paper Ink" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="paperGrainLabel">E-Ink Paper Grain</div>
+              <div class="row-sub" data-i18n="paperGrainDesc">Subtle matte paper micro-texture on light pages</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="paper-grain-toggle">
+              <input type="checkbox" id="paper-grain-toggle" aria-label="E-Ink Paper Grain">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label" data-i18n="comfortToolsTitle">EYE COMFORT TOOLS</span>
+        </div>
+        <div class="paper-card compact-card">
+          <div class="toggle-row">
+            <div>
+              <div class="row-title" data-i18n="spotlightLabel">Reading Spotlight</div>
+              <div class="row-sub" data-i18n="spotlightDesc">Softly dims periphery around your cursor band</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="spotlight-toggle">
+              <input type="checkbox" id="spotlight-toggle" aria-label="Reading Spotlight">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="nested-controls" id="spotlight-sub-controls" hidden>
+            <div class="mini-slider-row">
+              <div class="mini-slider-head">
+                <label for="spotlight-height-slider" data-i18n="spotlightHeightLabel">Band Height</label>
+                <span id="spotlight-height-val" class="mono-val">220px</span>
+              </div>
+              <input type="range" id="spotlight-height-slider" class="slim-range" min="120" max="420" step="10" value="220">
+            </div>
+            <div class="mini-slider-row">
+              <div class="mini-slider-head">
+                <label for="spotlight-opacity-slider" data-i18n="spotlightOpacityLabel">Dim Depth</label>
+                <span id="spotlight-opacity-val" class="mono-val">52%</span>
+              </div>
+              <input type="range" id="spotlight-opacity-slider" class="slim-range" min="25" max="78" step="1" value="52">
+            </div>
+          </div>
+
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="softMediaLabel">Highlight Guard</div>
+              <div class="row-sub" data-i18n="softMediaDesc">Softly tames glaring white screenshots while keeping photos vivid</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="soft-media-toggle">
+              <input type="checkbox" id="soft-media-toggle" aria-label="Highlight Guard" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="nested-controls" id="media-dim-sub-controls">
+            <div class="mini-slider-row">
+              <div class="mini-slider-head">
+                <label for="media-dim-slider" data-i18n="mediaDimLabel">Highlight Cap</label>
+                <span id="media-dim-val" class="mono-val">82%</span>
+              </div>
+              <input type="range" id="media-dim-slider" class="slim-range" min="70" max="100" step="1" value="82">
+            </div>
+            <div class="toggle-row divider-top">
+              <div>
+                <div class="row-title" data-i18n="hoverRevealLabel">Hover to Reveal Original</div>
+                <div class="row-sub" data-i18n="hoverRevealDesc">Restore 100% brightness after 250ms hover (no flicker)</div>
+              </div>
+              <label class="mellow-switch switch-sm" for="hover-reveal-toggle">
+                <input type="checkbox" id="hover-reveal-toggle" aria-label="Hover to Reveal Original" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="highLegibilityLabel">High-Legibility Type</div>
+              <div class="row-sub" data-i18n="highLegibilityDesc">Boosts text clarity on dark charcoal pages</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="legibility-toggle">
+              <input type="checkbox" id="legibility-toggle" aria-label="High-Legibility Type">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row divider-top">
+            <div>
+              <div class="row-title" data-i18n="eyeBreakLabel">20-20-20 Rest Cue</div>
+              <div class="row-sub" data-i18n="eyeBreakDesc">Subtle warm reminder to look 20 ft away</div>
+            </div>
+            <label class="mellow-switch switch-sm" for="eye-break-toggle">
+              <input type="checkbox" id="eye-break-toggle" aria-label="20-20-20 Rest Cue">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="nested-controls" id="eye-break-sub-controls" hidden>
+            <div class="inline-action-row">
+              <span class="sub-label" data-i18n="eyeBreakIntervalLabel">Interval</span>
+              <div class="inline-action-right">
+                <select id="eye-break-interval" class="paper-select select-mini" aria-label="Reminder interval">
+                  <option value="15">15 min</option>
+                  <option value="20" selected>20 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                </select>
+                <button type="button" id="eye-break-test-btn" class="clay-outline-btn btn-xs" data-i18n="eyeBreakTestBtn">Try Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label" data-i18n="shortcutsTitle">KEYBOARD SHORTCUTS</span>
+        </div>
+        <div class="paper-card compact-card">
+          <div class="shortcut-row"><span data-i18n="shortcutToggle">Toggle Mellow</span><kbd class="kbd-pill">Alt + Shift + M</kbd></div>
+          <div class="shortcut-row"><span data-i18n="shortcutCycle">Cycle Scenes</span><kbd class="kbd-pill">Alt + Shift + S</kbd></div>
+          <div class="shortcut-row"><span data-i18n="shortcutMidnight">Toggle Midnight</span><kbd class="kbd-pill">Alt + Shift + D</kbd></div>
+          <div class="shortcut-row"><span data-i18n="shortcutSpotlight">Reading Spotlight</span><kbd class="kbd-pill">Alt + Shift + R</kbd></div>
+          <button type="button" id="open-shortcuts-btn" class="ghost-btn full-width" data-i18n="shortcutCustomizeBtn">Customize in Chrome</button>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label" data-i18n="prefsTitle">PREFERENCES</span>
+        </div>
+        <div class="paper-card compact-card">
+          <div class="toggle-row">
+            <div class="row-title" data-i18n="langLabel">Language</div>
+            <select id="lang-select" class="paper-select select-compact" aria-label="Language">
+              <option value="auto" data-i18n="langAuto">Auto</option>
+              <option value="en" data-i18n="langEn">English</option>
+              <option value="zh-CN" data-i18n="langZh">简体中文</option>
+            </select>
+          </div>
+          <div class="toggle-row divider-top">
+            <div class="row-title" data-i18n="smoothLabel">Smooth Light Fade</div>
+            <label class="mellow-switch switch-sm" for="smooth-toggle">
+              <input type="checkbox" id="smooth-toggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row divider-top">
+            <div class="row-title" data-i18n="antiFlashLabel">Anti-Flash Shield</div>
+            <label class="mellow-switch switch-sm" for="antiflash-toggle">
+              <input type="checkbox" id="antiflash-toggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <button type="button" id="open-options-btn" class="ghost-btn full-width" data-i18n="openOptionsBtn">Full Settings &amp; Backup</button>
+        </div>
+
+        <!-- 100% Free Forever & Buy Me a Coffee Support Card -->
+        <div class="free-card" id="free-support-card">
+          <div class="free-card-head">
+            <span class="free-badge" data-i18n="freeBadge">100% FREE</span>
+            <span class="free-title" data-i18n="freeTitle">Free forever, zero tracking</span>
+          </div>
+          <p class="free-body" data-i18n="freeBody">Every scene, dark palette, custom recipe &amp; rhythm tool is permanently free — no ads, no paywalls.</p>
+          <div class="free-actions">
+            <button type="button" id="open-coffee-btn" class="clay-outline-btn" data-i18n="coffeeBtn">Buy me a coffee</button>
+            <button type="button" id="open-rate-btn" class="text-btn" data-i18n="rateLink">Rate Mellow</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Icon Dock -->
+    <nav class="bottom-dock" role="tablist" aria-label="Mellow navigation">
+      <button type="button" role="tab" class="dock-item is-active" data-nav="light" id="nav-light" aria-selected="true">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.5"/>
+          <path d="M10 2.8v1.7M10 15.5v1.7M2.8 10h1.7M15.5 10h1.7M4.9 4.9l1.2 1.2M13.9 13.9l1.2 1.2M15.1 4.9l-1.2 1.2M6.1 13.9l-1.2 1.2"/>
+        </svg>
+        <span data-i18n="navLight">Light</span>
+      </button>
+
+      <button type="button" role="tab" class="dock-item" data-nav="sites" id="nav-sites" aria-selected="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="M3.4 10h13.2M10 3a10.5 10.5 0 0 1 0 14M10 3a10.5 10.5 0 0 0 0 14"/>
+        </svg>
+        <span data-i18n="navSites">Sites</span>
+      </button>
+
+      <button type="button" role="tab" class="dock-item" data-nav="rhythm" id="nav-rhythm" aria-selected="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/>
+          <path d="M10 6.2V10l2.6 1.8"/>
+        </svg>
+        <span data-i18n="navRhythm">Rhythm</span>
+      </button>
+
+      <button type="button" role="tab" class="dock-item" data-nav="more" id="nav-more" aria-selected="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h12M4 10h12M4 14h12"/>
+          <circle cx="7.5" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="13" cy="10" r="1.4" fill="currentColor"/>
+          <circle cx="8.5" cy="14" r="1.4" fill="currentColor"/>
+        </svg>
+        <span data-i18n="navMore">More</span>
+      </button>
+    </nav>
+
+    <!-- Buy Me a Coffee Modal -->
+    <div id="coffee-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="coffee-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="coffee-modal-title" class="modal-title" data-i18n="coffeeModalTitle">Support Mellow</h2>
+          <button type="button" class="close-btn" data-close-modal="coffee-modal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="free-pill" data-i18n="coffeeModalPill">100% Free Forever · Indie Crafted</div>
+          <p class="modal-copy" data-i18n="coffeeModalCopy">Mellow is built independently with zero ads and zero data collection. If it makes your screen kinder on your eyes, a coffee helps keep it polished.</p>
+          <div class="support-row" id="coffee-links-row" hidden>
+            <a class="clay-outline-btn support-link" id="coffee-kofi-link" target="_blank" rel="noopener noreferrer" data-i18n="coffeeKofiBtn" hidden>Ko-fi (Global)</a>
+            <a class="ghost-link support-link" id="coffee-afdian-link" target="_blank" rel="noopener noreferrer" data-i18n="coffeeAfdianBtn" hidden>Afdian (CN)</a>
+          </div>
+          <div class="pending-note" id="coffee-pending-note" data-i18n="coffeePendingNote">Support links will be activated right before Chrome Web Store launch.</div>
+          <button type="button" class="ghost-btn full-width" data-close-modal="coffee-modal" data-i18n="maybeLaterBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rate Mellow Modal -->
+    <div id="rate-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rate-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="rate-modal-title" class="modal-title" data-i18n="rateModalTitle">Easier on the eyes?</h2>
+          <button type="button" class="close-btn" data-close-modal="rate-modal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-copy" data-i18n="rateModalCopy">A quick review helps others escape harsh screens on the Chrome Web Store.</p>
+          <div class="rate-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+          <div class="rate-actions">
+            <a class="clay-btn full-width" id="rate-store-link" target="_blank" rel="noopener noreferrer" data-i18n="rateStoreBtn" hidden>Leave a Review</a>
+            <div class="pending-note" id="rate-store-pending" data-i18n="rateStorePending">Chrome Web Store link coming soon</div>
+            <button type="button" class="ghost-btn full-width" data-close-modal="rate-modal" data-i18n="maybeLaterBtn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* Mellow v1.5.6 — CSP-Safe Optical, Paper Ink, Highlight Guard & Dynamic Dark Baseline Stylesheet
+ * Works in concert with dynamic_dark_engine.js (document.adoptedStyleSheets).
+ * All baselines use :where() (zero specificity) so rewritten author rules win naturally!
+ */
+
+/* 0. Warm Scrollbar Harmony & Paper Ink Baseline in Light Scenes */
+html[data-mellow-active="true"][data-mellow-dark="false"][data-mellow-warm-scroll="true"] {
+  scrollbar-color: #c4b8aa #efe6d8;
+}
+
+html[data-mellow-paper-ink="true"]:not([data-mellow-dark="true"]):not([data-mellow-native-dark="true"]) {
+  background-color: var(--mellow-paper-bg1, #f5eedf);
+  color: var(--mellow-paper-fg1, #2a2622);
+}
+
+html[data-mellow-paper-ink="true"]:not([data-mellow-dark="true"]):not([data-mellow-native-dark="true"]) :where(body) {
+  background-color: var(--mellow-paper-bg1, #f5eedf);
+  color: var(--mellow-paper-fg1, #2a2622);
+}
+
+/* 1. Dark Palette Tokens (Charcoal / Graphite / OLED / Slate) */
+html[data-mellow-dark="true"] {
+  --mellow-bg1: #1a1918;
+  --mellow-bg2: #22201e;
+  --mellow-bg3: #2c2926;
+  --mellow-fg1: #e8e3dc;
+  --mellow-fg2: #a39b91;
+  --mellow-border: #2e2b28;
+  --mellow-link: #6cb4ee;
+  --mellow-link-v: #b999df;
+  --mellow-scroll-thumb: #4b4640;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-theme="graphite"] {
+  --mellow-bg1: #181a1b;
+  --mellow-bg2: #202325;
+  --mellow-bg3: #2a2e31;
+  --mellow-fg1: #e4e2df;
+  --mellow-fg2: #9c9a97;
+  --mellow-border: #2c3034;
+  --mellow-link: #56a8f5;
+  --mellow-link-v: #b494dc;
+  --mellow-scroll-thumb: #464b50;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-theme="oled"] {
+  --mellow-bg1: #09090b;
+  --mellow-bg2: #131316;
+  --mellow-bg3: #1e1e22;
+  --mellow-fg1: #eceae6;
+  --mellow-fg2: #9c9993;
+  --mellow-border: #242429;
+  --mellow-link: #6cb4ee;
+  --mellow-link-v: #b999df;
+  --mellow-scroll-thumb: #3b3b42;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-theme="slate"] {
+  --mellow-bg1: #141922;
+  --mellow-bg2: #1c2330;
+  --mellow-bg3: #252f40;
+  --mellow-fg1: #e5ecf5;
+  --mellow-fg2: #97a5ba;
+  --mellow-border: #2b3547;
+  --mellow-link: #78b7f5;
+  --mellow-link-v: #c2a5e0;
+  --mellow-scroll-thumb: #455268;
+}
+
+/* 2. 0ms Anti-Flash Shield (only while page boots before canonical state arrives) */
+html[data-mellow-prepaint="true"]:not([data-mellow-native-dark="true"]) {
+  color-scheme: dark !important;
+  background-color: var(--mellow-bg1, #1a1918) !important;
+  color: var(--mellow-fg1, #e8e3dc) !important;
+}
+
+html[data-mellow-prepaint="true"]:not([data-mellow-native-dark="true"]) body {
+  background-color: var(--mellow-bg1, #1a1918) !important;
+  color: var(--mellow-fg1, #e8e3dc) !important;
+}
+
+/* 3. Dynamic Smart Dark Baselines (zero-specificity :where() so rewritten author rules keep exact hierarchy) */
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) {
+  color-scheme: dark;
+  background-color: var(--mellow-bg1);
+  color: var(--mellow-fg1);
+  scrollbar-color: var(--mellow-scroll-thumb) var(--mellow-bg1);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(body) {
+  background-color: var(--mellow-bg1);
+  color: var(--mellow-fg1);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(svg):not([data-mellow-owned]) {
+  fill: currentColor;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(a) {
+  color: var(--mellow-link);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(a:visited) {
+  color: var(--mellow-link-v);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(table, pre, code, kbd, samp, blockquote) {
+  background-color: var(--mellow-bg2);
+  color: var(--mellow-fg1);
+  border-color: var(--mellow-border);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(th) {
+  background-color: var(--mellow-bg3);
+  color: var(--mellow-fg1);
+  border-color: var(--mellow-border);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(td, hr, fieldset) {
+  border-color: var(--mellow-border);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="image"]),
+  textarea,
+  select
+) {
+  background-color: var(--mellow-bg2);
+  color: var(--mellow-fg1);
+  border-color: var(--mellow-border);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(input::placeholder, textarea::placeholder) {
+  color: var(--mellow-fg2);
+  opacity: 0.88;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+) {
+  background-color: var(--mellow-bg3);
+  color: var(--mellow-fg1);
+  border-color: var(--mellow-border);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) :where(option, optgroup) {
+  background-color: var(--mellow-bg2);
+  color: var(--mellow-fg1);
+}
+
+/* 4. Pure Filter Fallback Engine (instant escape hatch for Canvas / Shadow-DOM legacy apps) */
+html[data-mellow-dark="true"][data-mellow-dark-engine="filter"]:not([data-mellow-native-dark="true"]) {
+  color-scheme: dark;
+  background-color: #ffffff;
+  filter: invert(0.91) hue-rotate(180deg) contrast(0.96);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="filter"]:not([data-mellow-native-dark="true"]) :where(img, video, picture, canvas, iframe):not([data-mellow-owned]) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="filter"]:not([data-mellow-native-dark="true"]) [data-mellow-owned] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* 5. Legibility & Gentle Media Protection */
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"][data-mellow-legibility="true"]:not([data-mellow-native-dark="true"]) {
+  --mellow-fg1: #f5f1ea;
+}
+
+html[data-mellow-dark="true"][data-mellow-crisp="true"] {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"][data-mellow-soft-media="true"] :where(img, video):not([data-mellow-owned]) {
+  filter: url(#mellow-highlight-guard);
+  transition: filter 160ms ease 0ms;
+}
+
+html[data-mellow-dark="true"][data-mellow-dark-engine="smart"][data-mellow-soft-media="true"][data-mellow-hover-reveal="true"] :where(img, video):not([data-mellow-owned]):hover {
+  filter: none;
+  transition: filter 180ms ease 250ms;
+}
+
+/* 6. Smooth Transitions (root & body only, avoiding layout/hover transition interference) */
+html[data-mellow-smooth="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]),
+html[data-mellow-smooth="true"][data-mellow-dark-engine="smart"]:not([data-mellow-native-dark="true"]) body {
+  transition: background-color 180ms ease, color 180ms ease;
+}
